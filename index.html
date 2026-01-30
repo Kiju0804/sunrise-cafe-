@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise Café</title>
+<style>
+    /* ---------- Global Styles ---------- */
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f6efe8;
+        color: #4a3b2f;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    a 
+        text-decoration: none;
+        color: inherit;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    section {
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+        background-color: #6f4e37;
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        margin: 0;
+    }
+
+    header p {
+        font-size: 1.3rem;
+        margin: 10px 0 0 0;
+    }
+
+    /* ---------- About Section ---------- */
+    #about {
+        background-color: #fff8f0;
+        color: #4a3b2f;
+    }
+
+    #about p {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* ---------- Menu ---------- */
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .item {
+        background-color: white;
+        padding: 20px;
+        width: 220px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+
+    .item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .item img {
+        width: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+    }
+
+    .item h3 {
+        margin: 15px 0 10px 0;
+        font-size: 1.3rem;
+    }
+
+    .item p {
+        font-size: 0.95rem;
+        color: #6f4e37;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 30px;
+        max-width: 420px;
+        width: 90%;
+        border-radius: 20px;
+        text-align: center;
+        position: relative;
+        animation: popup 0.35s ease;
+    }
+
+    @keyframes popup {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content img {
+        width: 100%;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+
+    .price {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #6f4e37;
+        margin: 10px 0;
+    }
+
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    .add-cart-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background-color: #6f4e37;
+        color: white;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .add-cart-btn:hover {
+        background-color: #8b5e42;
+    }
+
+    /* ---------- Testimonials ---------- */
+    #testimonials {
+        background-color: #fff8f0;
+    }
+
+    .testimonial {
+        max-width: 400px;
+        margin: 20px auto;
+        font-style: italic;
+    }
+
+    /* ---------- Location ---------- */
+    #location {
+        background-color: #f6efe8;
+    }
+
+    .info-box {
+        max-width: 500px;
+        margin: 10px auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+        background-color: #6f4e37;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    footer a {
+        color: white;
+        margin: 0 10px;
+        transition: color 0.3s;
+    }
+
+    footer a:hover {
+        color: #ffdd99;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 700px) {
+        .item {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+        }
+
+        header p {
+            font-size: 1rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>☕ Sunrise Café</h1>
+    <p>Fresh Coffee • Cozy Space • Sweet Moments</p>
+</header>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>Sunrise Café has been serving the community with fresh, high-quality coffee since 2010. Our cozy space is perfect for morning meetups, afternoon breaks, or simply enjoying a quiet moment with a perfect cup of coffee. We source the finest beans and craft each cup with care, ensuring every sip is a delightful experience.</p>
+</section>
+
+<!-- Menu Section -->
+<section id="menu">
+    <h2>Our Coffee Flavors</h2>
+    <div class="menu">
+        <div class="item" onclick="openModal('espresso')">
+            <img src="https://www.sharmispassions.com/wp-content/uploads/2012/07/espresso-coffee-recipe04-500x500.jpg" alt="Espresso">
+            <h3>Espresso</h3>
+            <p>Strong and bold coffee for a quick energy boost.</p>
+        </div>
+        <div class="item" onclick="openModal('latte')">
+            <img src="https://img.freepik.com/free-photo/latte-coffee_74190-7821.jpg" alt="Latte">
+            <h3>Latte</h3>
+            <p>Smooth coffee with steamed milk, perfect for relaxing.</p>
+        </div>
+        <div class="item" onclick="openModal('cappuccino')">
+            <img src="https://dairyfarmersofcanada.ca/sites/default/files/image_file_browser/conso_recipe/2022/Capuccino.jpg" alt="Cappuccino">
+            <h3>Cappuccino</h3>
+            <p>Creamy and foamy delight with a rich coffee flavor.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial">"The best coffee in town! Cozy atmosphere and friendly staff." – Jane D.</div>
+    <div class="testimonial">"I come here every morning. Love the latte art and aroma!" – Mark P.</div>
+    <div class="testimonial">"Perfect place to relax and enjoy a quality cappuccino." – Sarah K.</div>
+</section>
+
+<!-- Location Section -->
+<section id="location">
+    <h2>Visit Us</h2>
+    <div class="info-box">
+        <p><strong>Address:</strong> 123 Cirmont Avenue, Bacoor City</p>
+        <p><strong>Opening Hours:</strong> Mon-Fri: 7am – 7pm | Sat-Sun: 8am – 6pm</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>Follow Us:</p>
+    <a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">Twitter</a>
+    <p>&copy; 2026 Sunrise Café</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close" onclick="closeModal()">✖</span>
+        <h2 id="modalTitle"></h2>
+        <img id="modalImg">
+        <div class="price" id="modalPrice"></div>
+        <p id="modalIngredients"></p>
+        <p id="modalDesc"></p>
+        <button class="add-cart-btn" onclick="alert('Added to cart!')">Add to Cart</button>
+    </div>
+</div>
+
+<script>
+function openModal(coffee) {
+    const modal = document.getElementById("modal");
+    const title = document.getElementById("modalTitle");
+    const img = document.getElementById("modalImg");
+    const price = document.getElementById("modalPrice");
+    const ingredients = document.getElementById("modalIngredients");
+    const desc = document.getElementById("modalDesc");
+
+    if (coffee === "espresso") {
+        title.innerText = "☕ Espresso";
+        img.src = "https://www.sharmispassions.com/wp-content/uploads/2012/07/espresso-coffee-recipe04-500x500.jpg";
+        price.innerText = "₱120.00";
+        ingredients.innerHTML = "<strong>Ingredients:</strong><br>• Coffee beans<br>• Hot water";
+        desc.innerText = "A strong and concentrated coffee.";
+    }
+
+    if (coffee === "latte") {
+        title.innerText = "🥛 Latte";
+        img.src = "https://img.freepik.com/free-photo/latte-coffee_74190-7821.jpg";
+        price.innerText = "₱150.00";
+        ingredients.innerHTML = "<strong>Ingredients:</strong><br>• Espresso<br>• Steamed milk<br>• Milk foam";
+        desc.innerText = "A creamy coffee drink with milk.";
+    }
+
+    if (coffee === "cappuccino") {
+        title.innerText = "☁️ Cappuccino";
+        img.src = "https://dairyfarmersofcanada.ca/sites/default/files/image_file_browser/conso_recipe/2022/Capuccino.jpg";
+        price.innerText = "₱160.00";
+        ingredients.innerHTML = "<strong>Ingredients:</strong><br>• Espresso<br>• Steamed milk<br>• Milk foam";
+        desc.innerText = "A balanced coffee with rich foam.";
+    }
+
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+  
+</body>
+</html>
